@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Form tim kiem</h1>
+<form th:action="@{/phong-ban/tim-kiem}" method="get">
+    Tim kiem : <input type="text" name="ten" th:value="${searchKey}">
+    <button type="submit">Tim Kiem</button>
+</form>
+
+
+<h1> Form phong ban </h1>
+<form th:action="@{|/phong-ban/them|}" method="post" th:object="${phongBanForm}"><br>
+    Id: <input th:field="*{id}" readonly> <br>
+    Ma Phong Ban : <input type="text" th:field="*{ma}"><br>
+    ten : <input type="text" th:field="*{ten}"><br>
+    so luong phong ban: <input type="number" th:field="*{soluongphongban}"><br>
+    so luong nhan vien: <input type="number" th:field="*{soluongnhanvien}"> <br>
+    Trang thai:
+    <input type="radio" th:field="*{trangthai}" value="1"> Hoạt động<br>
+    <input type="radio" th:field="*{trangthai}" value="0"> Không hoạt động <br>
+    Ma loai phong ban :<br>
+    <select th:field="*{loaiPhongBan}">
+        <option th:each="l : ${loaiPhongBan}" th:value="${l.id}" th:text="${l.ma}"></option>
+    </select><br>
+    <button type="submit">Them</button>
+</form>
+<h1> Hien thi phong ban </h1>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Ma Phong Ban</th>
+        <th>Ten</th>
+        <th>So Luong Phong Ban</th>
+        <th>So Luong Nhan Vien</th>
+        <th>TrangThai</th>
+        <th>Ma Loai Phong Ban</th>
+        <th>Chuc Nang</th>
+    </tr>
+    </thead>
+    <tbody>
+    <th:block th:each="p : ${PhongBanList}" th:object="${p}">
+        <tr>
+            <td th:text="*{ma}"></td>
+            <td th:text="*{ten}"></td>
+            <td th:text="*{soluongphongban}"></td>
+            <td th:text="*{soluongnhanvien}"></td>
+            <td th:text="*{trangthai} == 1 ?'Hoat Dong':'Khong Hoat Dong'"></td>
+            <td th:text="*{loaiPhongBan.ma}"></td>
+            <td>
+                <a th:href="@{|/phong-ban/view-update/*{id}|}">Sua</a>
+                <a th:href="@{|/phong-ban/xoa/*{id}|}">Xoa</a>
+                <a th:href="@{|/phong-ban/detail/*{id}|}">detail</a>
+            </td>
+        </tr>
+    </th:block>
+    </tbody>
+</table>
+
+<div th:if="${totalPages > 1}" style="text-align:right; margin-top:10px;">
+    <a th:if="${currentPage > 0}" th:href="@{/phong-ban/hien-thi(pageNo=${currentPage-1},pageSize=${pageSize})}">
+        <button>Pre</button>
+    </a>
+    <a th:if="${currentPage+1 < totalPages}"
+       th:href="@{/phong-ban/hien-thi(pageNo=${currentPage+1},pageSize=${pageSize})}">
+        <button>Next</button>
+    </a>
+</div>
+
+</body>
+</html>

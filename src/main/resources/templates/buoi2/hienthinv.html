@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách nhân viên</title>
+</head>
+<body>
+<h1>Form thêm nhân viên</h1>
+<form th:action="@{/NhanVien/add}" method="post" th:object="${NhanVienForm}">
+<!--    id: <input readonly th:field="*{id}"/> <br/>-->
+<!--    <span th:errors="*{id}"></span> <br/>-->
+    Mã Nhân viên: <input type="text" th:field="*{maNhanVien}"/> <br/>
+    <span th:errors="*{maNhanVien}"></span> <br/>
+    Tên Nhân Viên: <input type="text" th:field="*{hoTen}"/> <br/>
+    <span th:errors="*{hoTen}"></span> <br/>
+    Giới Tính:
+    <input type="radio" th:value="1" th:field="*{gioiTinh}"/> Nam
+    <input type="radio" th:value="0" th:field="*{gioiTinh}"/> Nữ
+    <span th:errors="*{gioiTinh}"></span> <br/>
+    So Dien thoai : <input type="text" th:field="*{soDienThoai}"/> <br/>
+    <span th:errors="*{soDienThoai}"></span> <br/>
+    Mã Chức Vụ:
+    <select th:field="*{chucVu}">
+        <option th:each="c : ${chucVuList}"
+                th:value="${c.id}"
+                th:text="${c.maChucVu}">ChucVu</option>
+    </select>
+    <br/>
+    <button type="submit">Thêm</button>
+</form>
+
+<h1>Bảng hiển thị nhân viên</h1>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Mã Nhân Viên</th>
+        <th>Tên Nhân Viên</th>
+        <th>Giới Tính</th>
+        <th>Số điện thoại</th>
+        <th>Mã chức vụ</th>
+        <th>Tên chức vụ</th>
+        <th>Hành Động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="n : ${NhanVienList}" th:object="${n}">
+        <td th:text="*{maNhanVien}"></td>
+        <td th:text="*{hoTen}"></td>
+        <td th:text="*{gioiTinh == 1 ? 'Nam' : 'Nữ'}"></td>
+        <td th:text="*{soDienThoai}"></td>
+        <td th:text="*{chucVu.maChucVu}"></td>
+        <td th:text="*{chucVu.tenChucVu}"></td>
+        <td>
+            <a th:href="@{|delete/*{id}|}">Xóa</a>
+            <a th:href="@{|view-update/*{id}|}">Sửa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

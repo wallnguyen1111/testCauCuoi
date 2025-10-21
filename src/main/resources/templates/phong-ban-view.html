@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1> Form sua phong ban </h1>
+<form th:action="@{|/phong-ban/sua|}" method="post" th:object="${phongBan}"><br>
+    Id: <input th:field="*{id}" readonly> <br>
+    Ma Phong Ban : <input type="text" th:field="*{ma}"><br>
+    ten : <input type="text" th:field="*{ten}"><br>
+    so luong phong ban: <input type="number" th:field="*{soluongphongban}"><br>
+    so luong nhan vien: <input type="number" th:field="*{soluongnhanvien}"> <br>
+    Trang thai:
+    <input type="radio" th:field="*{trangthai}" value="1"> Hoạt động<br>
+    <input type="radio" th:field="*{trangthai}" value="0"> Không hoạt động <br>
+    Ma loai phong ban :<br>
+    <select th:field="*{loaiPhongBan}">
+        <option th:each="l : ${loaiPhongBan}"  th:value="${l.id}" th:text="${l.ma}"></option>
+    </select><br>
+    <button type="submit">sua</button>
+</form>
+</body>
+</html>

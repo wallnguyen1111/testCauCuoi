@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Form Sua nhân viên</h1>
+<form th:action="@{/NhanVien/update}" method="post" th:object="${NhanVien1}">
+    id: <input readonly th:field="*{id}"/> <br/>
+    <span th:errors="*{id}"></span> <br/>
+    Mã Nhân viên: <input type="text" th:field="*{maNhanVien}"/> <br/>
+    <span th:errors="*{maNhanVien}"></span> <br/>
+    Tên Nhân Viên: <input type="text" th:field="*{hoTen}"/> <br/>
+    <span th:errors="*{hoTen}"></span> <br/>
+    Giới Tính:
+    <input type="radio" th:value="1" th:field="*{gioiTinh}"/> Nam
+    <input type="radio" th:value="0" th:field="*{gioiTinh}"/> Nữ
+    <span th:errors="*{gioiTinh}"></span> <br/>
+    So Dien thoai : <input type="text" th:field="*{soDienThoai}"/> <br/>
+    <span th:errors="*{soDienThoai}"></span> <br/>
+    Mã Chức Vụ:
+    <select th:field="*{chucVu}">
+        <option th:each="c : ${chucVuList}"
+                th:value="${c.id}"
+                th:text="${c.maChucVu}">ChucVu
+        </option>
+    </select>
+    <br/>
+    <button type="submit">Sua</button>
+</form>
+</body>
+</html>
